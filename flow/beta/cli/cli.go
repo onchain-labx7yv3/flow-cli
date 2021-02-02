@@ -19,6 +19,7 @@
 package cli
 
 import (
+	"crypto/rand"
 	"fmt"
 	"os"
 )
@@ -33,4 +34,15 @@ func Exit(code int, msg string) {
 func Exitf(code int, msg string, args ...interface{}) {
 	fmt.Printf(msg+"\n", args...)
 	os.Exit(code)
+}
+
+func RandomSeed(n int) []byte {
+	seed := make([]byte, n)
+
+	_, err := rand.Read(seed)
+	if err != nil {
+		Exitf(1, "Failed to generate random seed: %v", err)
+	}
+
+	return seed
 }
