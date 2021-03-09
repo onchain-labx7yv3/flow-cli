@@ -35,7 +35,7 @@ func (a *cmdAddContract) Run(
 	services *services.Services,
 ) (cmd.Result, error) {
 
-	account, err := services.Accounts.AddContract(a.flags.Account, args[0], args[1])
+	account, err := services.Accounts.AddContract(a.flags.Account, args[0], args[1], false)
 	return &AccountResult{
 		Account:  account,
 		showCode: true,
