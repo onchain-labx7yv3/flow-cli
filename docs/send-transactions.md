@@ -8,20 +8,59 @@ The Flow CLI provides a command to sign and send transactions to
 any Flow Access API.
 
 ```shell
-flow transactions send
+flow transactions send <code filename>
 ```
 
 ## Example Usage
 
 ```shell
-> flow transactions send <filename>
+> flow transactions send <code filename>
     --signer my-testnet-account \
     --host access.testnet.nodes.onflow.org:9000
     
-ID	 f23582ba17322405608c0d3da79312617f8d16e118afe63e764b5e68edc5f211
-Status	 SEALED
-Payer	 a2c4941b5f3c7151
-Events
+Status		✅ SEALED
+ID		b6430b35ba23849a8acb4fa1a4a1d5cce3ed4589111ecbb3984de1b6bd1ba39e
+Payer		a2c4941b5f3c7151
+Authorizers	[a2c4941b5f3c7151]
+
+Proposal Key:	
+    Address	a2c4941b5f3c7151
+    Index	0
+    Sequence	9
+
+No Payload Signatures
+
+Envelope Signature 0:
+    Address	a2c4941b5f3c7151
+    Signature	5391a6fed0fe...2742048166f9d5c925a8dcb78a6d8c710921d67
+    Key Index	0
+
+
+Events:	 None
+
+
+Arguments (1):
+    - Argument 0: {"type":"String","value":"Meow"}
+
+
+Code
+
+transaction(greeting: String) {
+  let guest: Address
+
+  prepare(authorizer: AuthAccount) {
+    self.guest = authorizer.address
+  }
+
+  execute {
+    log(greeting.concat(",").concat(self.guest.toString()))
+  }
+}
+
+
+Payload:
+f90184f90138...8a9462751237da2742048166f9d5c925a8dcb78a6d8c710921d67
+
 ```
 
 In the above example, the `flow.json` file would look something like this:
@@ -39,8 +78,8 @@ In the above example, the `flow.json` file would look something like this:
 
 ## Arguments
 
-### Filename
-- Name: `filename`
+### Code Filename
+- Name: `code filename`
 - Valid inputs: Any filename and path valid on the system.
 
 The first argument is a path to a Cadence file containing the
@@ -83,14 +122,6 @@ The `Type` must be the same as type in the transaction source code for that argu
 Arguments passed to the Cadence transaction in `Type:Value` format.
 The `Type` must be the same type as the corresponding parameter
 in the Cadence transaction code.
-
-### Payload
-
-- Flag: `--payload`
-- Valid inputs: any filename and path valid on the system.
-
-Specify the filename containing valid transaction payload that will be used for signing.
-To be used with the `flow transaction sign` command.
 
 ### Host
 
