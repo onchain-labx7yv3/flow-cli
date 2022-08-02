@@ -57,7 +57,7 @@ func generate(
 		return nil, fmt.Errorf("invalid signature algorithm: %s", generateFlags.KeySigAlgo)
 	}
 
-	privateKey, err := services.Keys.Generate(generateFlags.Seed, sigAlgo)
+	privateKey, err := services.Keys.Generate(generateFlags.Seed, "", sigAlgo)
 	if err != nil {
 		return nil, err
 	}
