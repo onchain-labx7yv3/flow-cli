@@ -32,7 +32,6 @@ func init() {
 	InitCommand.AddToParent(Cmd)
 	Cmd.AddCommand(AddCmd)
 	Cmd.AddCommand(RemoveCmd)
-	MetricsSettings.AddToParent(Cmd)
 }
 
 type Result struct {
