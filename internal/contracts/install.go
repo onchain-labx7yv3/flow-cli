@@ -9,9 +9,9 @@ import (
 	"github.com/spf13/cobra"
 )
 
-type flagsCollection struct{}
+type installFlagsCollection struct{}
 
-var installFlags = flagsCollection{}
+var installFlags = installFlagsCollection{}
 
 var installCommand = &command.Command{
 	Cmd: &cobra.Command{
