@@ -5,13 +5,13 @@ import (
 	"fmt"
 	"text/template"
 
-	"github.com/onflow/flow-cli/internal/command"
-	"github.com/onflow/flow-cli/internal/transactions"
 	"github.com/onflow/flowkit"
 	"github.com/onflow/flowkit/output"
 	"github.com/spf13/cobra"
-)
 
+	"github.com/onflow/flow-cli/internal/command"
+	"github.com/onflow/flow-cli/internal/transactions"
+)
 
 var stageContractflags = transactions.Flags{}
 
@@ -23,7 +23,7 @@ var stageContractCommand = &command.Command{
 		Args:    cobra.MinimumNArgs(2),
 	},
 	Flags: &stageContractflags,
-	RunS:   stageContract,
+	RunS:  stageContract,
 }
 
 func stageContract(
@@ -41,13 +41,12 @@ func stageContract(
 	// render transaction template with network
 	var txScriptBuf bytes.Buffer
 	if err := scTempl.Execute(
-		&txScriptBuf, 
+		&txScriptBuf,
 		map[string]string{
-		"MigrationContractStaging": MigrationContractStagingAddress[globalFlags.Network],
+			"MigrationContractStaging": MigrationContractStagingAddress[globalFlags.Network],
 		}); err != nil {
 		return nil, fmt.Errorf("error rendering staging contract template: %w", err)
 	}
-
 
 	contractName, contractPath := args[0], args[1]
 
@@ -58,14 +57,14 @@ func stageContract(
 	}
 
 	res, err := transactions.SendTransaction(
-		txScriptBuf.Bytes(), 
+		txScriptBuf.Bytes(),
 		[]string{
 			contractName,
 			string(contractCode),
-		}, 
-		"", 
-		flow, 
-		state, 
+		},
+		"",
+		flow,
+		state,
 		stageContractflags,
 	)
 	if err != nil {
